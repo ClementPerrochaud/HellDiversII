@@ -95,7 +95,6 @@
       id: 'sync-front-actuel', date: new Date(TODAY).toISOString().slice(0, 10), cat: 'war', kind: null, faction: null,
       title: 'Situation report: current state of the front',
       text: "The Ministry of Truth hereby publishes the official, up-to-date map of the Galactic War. Every planet shown here is either free, or about to be thanks to your heroism. Visible enemy territory consists solely of zones of scheduled liberation. Back to the fight, Helldiver!",
-      irl: `Automatic sync with the real state of the map at the time the data was downloaded (api.helldivers2.dev). ${ctl.length} planets change owner here, because the archives do not track every intermediate flip.`,
       control: ctl, planets: [], _t: TODAY, _end: null,
     };
     events.push(ev); evById.set(ev.id, ev);
@@ -272,13 +271,20 @@
     }
     renderLeft();
     // moment déjà affiché en grand : on le fait défiler jusqu'à lui et on le signale brièvement
-    const w = it && leftCol.querySelector(`[data-item="mom:${CSS.escape(it.id)}"]`);
-    if (w) { w.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); w.classList.remove('flash'); void w.offsetWidth; w.classList.add('flash'); }
+    const w = it && leftCol.querySelector(`[data-item="mom:${CSS.escape(it.id)}"], [data-item="mo:${CSS.escape(it.id)}"], .focus-win`);
+    if (w) { leftCol.scrollTo({ top: leftCol.scrollTop + w.getBoundingClientRect().top - leftCol.getBoundingClientRect().top, behavior: 'smooth' }); w.classList.remove('flash'); void w.offsetWidth; w.classList.add('flash'); }
   }
 
   /* ---------- Fenêtres ---------- */
   const leftCol = $('#leftCol'), nowCol = $('#nowCol'), rightCol = $('#rightCol'), archWin = $('#archiveWin');
   const RES_LBL = { ongoing: 'Ongoing', success: 'Accomplished', failure: 'Failed', partial: 'Partial' };
+  // pastille à côté de OUTCOME : coche (réussite), croix (échec), tilde (partiel), points (en cours)
+  const RES_ICO = { success: 'M3 6.4 5.2 8.6 9.2 3.9', failure: 'M3.6 3.6 8.4 8.4M8.4 3.6 3.6 8.4', partial: 'M3 6.6Q4.5 4.6 6 6T9 5.4', ongoing: 'M3.2 6h.01M6 6h.01M8.8 6h.01' };
+  const outcomeBox = (mo) => {
+    if (!mo || !mo.outcome) return '';
+    const r = RES_ICO[mo.result] ? mo.result : 'ongoing';
+    return `<div class="details outcome"><i class="mo-lbl">OUTCOME<svg class="res-ico ${r}" viewBox="0 0 12 12" role="img" aria-label="${RES_LBL[r]}"><title>${RES_LBL[r]}</title><circle cx="6" cy="6" r="6"/><path d="${RES_ICO[r]}"/></svg></i>${paras(mo.outcome)}</div>`;
+  };
   const firstSentence = (s) => { const m = String(s || '').match(/^.{20,220}?[.!?](\s|$)/); return m ? m[0].trim() : String(s || '').slice(0, 200); };
   const chipsOf = (names) => (names || []).filter(findP).map((n) => `<button class="chip" data-planet="${HD.esc(findP(n).n)}">${HD.esc(findP(n).n)}</button>`).join('');
   const srcOf = (list) => (list || []).slice(0, 3).map((u) => `<a href="${HD.esc(u)}" target="_blank" rel="noopener">${HD.esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48))}</a>`).join(' · ');
@@ -286,6 +292,7 @@
   const PLANET_RE = new RegExp('(?<![\\p{L}\\d])(' + planets.map((p) => HD.esc(p.n)).filter((n) => n.length >= 3)
     .sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\d])', 'gu');
   const bp = (s) => HD.esc(s).replace(PLANET_RE, '<b class="pl">$1</b>');
+  const paras = (s) => String(s || '').split(/\n\s*\n/).map((x) => `<p>${bp(x)}</p>`).join('');
   const yr = (t) => `<span class="yr">(${new Date(t).getUTCFullYear()})</span>`;
 
   function moWindow(mo) {
@@ -296,11 +303,11 @@
     return `<section class="win mo-win" style="--c:${color}" data-item="mo:${HD.esc(mo.id)}">
       <div class="win-head"><span class="win-kicker">MAJOR ORDER</span>${fac && mo.faction !== 'Humans' ? `<span class="win-fac">${fac.label}</span>` : ''}</div>
       <h3>${HD.esc(mo.title)}</h3>
-      <p class="brief">${bp(brief)}</p>
-      <div class="details">${bp(mo.text)}</div>
+      <div class="details story">${paras(mo.text)}</div>
+      <p class="brief"><i class="mo-lbl">ORDERS</i>${bp(brief)}</p>
+      ${outcomeBox(mo.mo)}
       <div class="meta"><span>${HD.fmtIG(mo._t)} → ${HD.fmtIG(mo._end)} ${yr(mo._t)}</span>${mo.mo && mo.mo.reward ? `<span>REWARD: ${HD.esc(mo.mo.reward)}</span>` : ''}</div>
       ${chipsOf(mo._targets) ? `<div class="chips">${chipsOf(mo._targets)}</div>` : ''}
-      ${mo.irl ? `<details class="irl-note"><summary>ARCHIVIST'S NOTE — OUT OF LORE (IRL)</summary>${bp(mo.irl)}</details>` : ''}
     </section>`;
   }
   const wikiUrl = (t) => 'https://helldivers.wiki.gg/wiki/' + t.split('/').map((x) => encodeURIComponent(x.replace(/ /g, '_'))).join('/');
@@ -313,9 +320,9 @@
       <div class="win-head">${isMoment ? `<i class="win-ico">${HD.glyphSvg(it.icon, '#000', 13)}</i>` : ''}<span class="win-kicker">${kicker}</span><span class="d-date">${HD.fmtIG(it._t)} ${yr(it._t)}</span>${it.wiki ? `<a class="wiki-link" href="${wikiUrl(it.wiki)}" target="_blank" rel="noopener" title="“${HD.esc(it.wiki.split('/').pop())}” on the Helldivers wiki (new tab)">WIKI <span>↗</span></a>` : ''}${big ? '' : '<button class="win-x" data-close="focus" title="Close">×</button>'}</div>
       <h3>${HD.esc(it.title)}</h3>
       ${brief ? `<p class="brief">${bp(brief)}</p>` : ''}
-      ${ref.text ? `<div class="details">${bp(ref.text)}</div>` : ''}
+      ${it.text || ref.text ? `<div class="details story">${paras(it.text || ref.text)}</div>` : ''}
+      ${isMoment ? '' : outcomeBox(it.mo)}
       ${chipsOf(it.planets) ? `<div class="chips">${chipsOf(it.planets)}</div>` : ''}
-      ${ref.irl ? `<details class="irl-note"${isMoment || big ? '' : ' open'}><summary>ARCHIVIST'S NOTE — OUT OF LORE (IRL) · ${HD.fmtIRL(ref._t || it._t)}</summary>${bp(ref.irl)}</details>` : ''}
       ${!big && srcOf(ref.sources) ? `<div class="src">SOURCES: ${srcOf(ref.sources)}</div>` : ''}
     </section>`;
   }
@@ -413,7 +420,7 @@
   function renderArchive(focusInput) {
     const q = (window._archQ || '').toLowerCase();
     const all = events.concat(MOMENTS).sort((a, b) => a._t - b._t);
-    const list = all.filter((e) => !q || (e.title + ' ' + (e.text || e.short || '') + ' ' + (e.planets || []).join(' ')).toLowerCase().includes(q));
+    const list = all.filter((e) => !q || (e.title + ' ' + (e.short || '') + ' ' + (e.text || '') + ' ' + ((e.mo && e.mo.objective + ' ' + e.mo.outcome) || '') + ' ' + (e.planets || []).join(' ')).toLowerCase().includes(q));
     archWin.innerHTML = `<div class="win-head"><span class="win-kicker">FULL ARCHIVES (${list.length})</span><button class="win-x" data-close="archive" title="Close">×</button></div>
       <input id="archQ" placeholder="SEARCH…" value="${HD.esc(window._archQ || '')}">
       <div class="arch-list">${list.map((e) => {

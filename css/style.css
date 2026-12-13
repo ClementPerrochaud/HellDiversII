@@ -148,8 +148,6 @@ body::after {
 .dispatch h4 { margin: 2px 0 6px; font-family: var(--font-head); font-size: 19px; font-weight: 700; letter-spacing: .3px; line-height: 1.1; text-transform: uppercase; cursor: pointer; }
 .dispatch h4:hover { color: var(--yellow); }
 .dispatch p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: #d6d3cb; }
-.irl-note { margin-top: 6px; border: 1px dashed rgba(255,255,255,0.14); padding: 7px 9px; font-size: 12.5px; line-height: 1.45; color: var(--text-dim); }
-.irl-note b { font-family: var(--font-mono); font-weight: 400; font-size: 10px; letter-spacing: 2px; color: var(--text-faint); display: block; margin-bottom: 2px; }
 .chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
 .chip { font-family: var(--font-head); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 1px 7px; border: 1px solid var(--line); color: var(--yellow); background: none; cursor: pointer; }
 .chip:hover { background: var(--yellow); color: #000; }
@@ -223,7 +221,6 @@ body::after {
 .section-h { font-family: var(--font-head); font-weight: 800; font-size: 30px; text-transform: uppercase; letter-spacing: 2px; margin: 50px 0 16px; display: flex; align-items: center; gap: 14px; }
 .section-h::after { content: ''; flex: 1; height: 3px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 8px, transparent 8px 16px); opacity: .5; }
 .irl-box { border: 1px dashed rgba(255,255,255,0.2); padding: 18px 22px; color: var(--text-dim); line-height: 1.65; }
-.irl-box b.lbl { font-family: var(--font-mono); font-weight: 400; letter-spacing: 3px; font-size: 11px; color: var(--text-faint); display: block; margin-bottom: 6px; }
 .footer-note { margin-top: 60px; font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); letter-spacing: 1px; line-height: 1.7; }
 
 /* ---------- Responsive ---------- */
@@ -264,9 +261,18 @@ body::after {
 .win h3 { margin: 4px 0 6px; font-family: var(--font-head); font-size: 22px; font-weight: 800; letter-spacing: .5px; line-height: 1.05; text-transform: uppercase; }
 .win .brief { margin: 0 0 8px; font-size: 15px; line-height: 1.4; color: var(--text); font-weight: 500; }
 .win .details { font-size: 12.5px; line-height: 1.5; color: var(--text-dim); margin-bottom: 8px; }
+.win .details p { margin: 0 0 8px; }
+.win .details p:last-child { margin-bottom: 0; }
+.win .story { font-size: 13.5px; line-height: 1.55; color: #cfccc3; }
+.win .mo-lbl { display: block; margin-bottom: 2px; font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 10px; letter-spacing: 2px; color: var(--c, var(--yellow)); }
+.win .res-ico { width: 14px; height: 14px; margin-left: 5px; vertical-align: -3px; fill: var(--yellow); }
+.win .res-ico path { fill: none; stroke: #0a0d11; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.win .res-ico.success { fill: var(--green); }
+.win .res-ico.failure { fill: var(--red); }
+.win .res-ico.ongoing { fill: var(--text-dim); }
+.win .outcome { font-size: 13px; color: #cfccc3; }
+.lore-hero p + p { margin-top: 12px; }
 .win .meta { display: flex; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-faint); margin-bottom: 4px; }
-.win details.irl-note summary { cursor: pointer; font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--text-faint); }
-.win details.irl-note[open] summary { margin-bottom: 4px; }
 .mo-win { border-top-width: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, rgba(8,11,15,.92)), rgba(8,11,15,.92) 60%); cursor: default; }
 .mo-win h3 { font-size: 24px; }
 .mo-win.none { --c: #5f666d; }
@@ -343,7 +349,7 @@ body::after {
 .now-item > b { font-family: var(--font-head); font-weight: 800; font-size: 19px; letter-spacing: .6px; text-transform: uppercase; color: var(--c); line-height: 1.1; }
 .now-item > span { font-family: var(--font-body); font-size: 13px; color: #d6d3cb; line-height: 1.4; }
 .win b.pl { color: #fff; font-weight: 700; }
-.win .details b.pl, .win .irl-note b.pl { color: var(--text); }
+.win .details b.pl { color: var(--text); }
 
 /* curseur de vitesse */
 .speed { display: flex; align-items: center; gap: 8px; }
