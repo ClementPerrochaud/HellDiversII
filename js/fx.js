@@ -240,7 +240,7 @@
     },
   };
 
-  /* ---------- sprites pré-rendus (Gloom, Void, disque d'accrétion) ---------- */
+  /* ---------- sprites pré-rendus (Gloom, Void) ---------- */
   function sprite(size, fn) { const c = document.createElement('canvas'); c.width = c.height = size; fn(c.getContext('2d'), size); return c; }
   HD.FXSPRITES = {
     gloom: sprite(256, (g, S) => {
@@ -258,14 +258,6 @@
       g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 126, 0, TAU); g.fill();
       g.strokeStyle = 'rgba(170,130,255,.35)'; g.lineWidth = 3;
       for (let j = 0; j < 4; j++) { g.beginPath(); for (let s = 0; s <= 1; s += 0.04) { const an = j * TAU / 4 + s * 3.5, r = 20 + s * 90; const x = 128 + Math.cos(an) * r, y = 128 + Math.sin(an) * r; s ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
-    }),
-    disk: sprite(256, (g) => {
-      const gr = g.createRadialGradient(128, 128, 0, 128, 128, 126);
-      gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.22, 'rgba(0,0,0,0)'); gr.addColorStop(0.3, 'rgba(255,240,200,.95)');
-      gr.addColorStop(0.45, 'rgba(255,170,70,.75)'); gr.addColorStop(0.7, 'rgba(255,90,30,.3)'); gr.addColorStop(1, 'rgba(255,60,20,0)');
-      g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 126, 0, TAU); g.fill();
-      g.strokeStyle = 'rgba(255,220,160,.5)'; g.lineWidth = 2;
-      for (let j = 0; j < 7; j++) { const r = 45 + j * 10; g.beginPath(); g.arc(128, 128, r, rnd(j) * TAU, rnd(j) * TAU + 1.6 + rnd(j + 9)); g.stroke(); }
     }),
   };
 })();

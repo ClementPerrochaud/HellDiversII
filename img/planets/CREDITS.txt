@@ -1,0 +1,209 @@
+PLANET IMAGES - CREDITS
+
+Every image in this folder comes from the Helldivers Wiki on wiki.gg (https://helldivers.wiki.gg), or is derived from one
+of its images. They were cropped, resized and converted to WebP. Files ending in -gloom, -hive or -storm were recoloured,
+and files ending in -fractured were cut into pieces, from the wiki image of the same planet or biome.
+
+Helldivers 2 and its artwork belong to Arrowhead Game Studios / Sony Interactive Entertainment. Unofficial fan project.
+
+Uploaded to the wiki by:
+
+SoundwaveAeron
+  https://helldivers.wiki.gg/wiki/File:Acamar_IV_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Acamar_IV_Planet_Icon_Gloom.png
+  https://helldivers.wiki.gg/wiki/File:Achernar_Secundus_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Achernar_Secundus_Planet_Icon_Hive_World.png
+  https://helldivers.wiki.gg/wiki/File:Achird_III_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Acrab_XI_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Acrux_IX_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Adhara_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Aesir_Pass_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Afoyay_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Ain-5_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Alairt_III_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Alamak_VII_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Alamak_VII_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Alaraph_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Alaraph_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Alderidge_Cove_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Asperoth_Prime_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Asperoth_Prime_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Aurora_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Azterra_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Barabos_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Basquine_VIII_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Bekvam_III_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Bellatrix_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Blistica_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Bore_Rock_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Bore_Rock_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Borea_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Brilliance_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Charbal-VII_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Charon_Prime_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Choepessa_IV_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Choohe_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Chort_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Cirrus_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Clasa_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Crimsica_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Crimsica_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Crimsica_Planet_Icon_Hive_World.png
+  https://helldivers.wiki.gg/wiki/File:Curia_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Cyberstan_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Darius_II_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Darius_II_Planet_Icon_Hive_World.png
+  https://helldivers.wiki.gg/wiki/File:Duma_Tyr_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:East_Iridium_Trading_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Effluvia_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Elysian_Meadows_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Erata_Prime_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Erata_Prime_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Erson_Sands_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Esker_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Estanu_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Estanu_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Eukoria_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Fenmire_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Fori_Prime_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Fori_Prime_Hive_World_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Fori_Prime_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Fronteria_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Fury_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Gacrux_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Gaellivare_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Gar_Haren_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Gatria_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Gemma_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Genesis_Prime_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Genesis_Prime_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Grafmere_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Grand_Errant_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Haldus_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Heeth_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Hellmire_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Herthon_Secundus_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Herthon_Secundus_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Hesoe_Prime_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Heze_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Heze_Bay_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Hort_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Hort_Planet_Icon_Exostorm_C1.png
+  https://helldivers.wiki.gg/wiki/File:Hort_Planet_Icon_Exostorm_C2.png
+  https://helldivers.wiki.gg/wiki/File:Hort_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Hydrobius_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Hydrobius_Planet_Icon_Exostorm_C1.png
+  https://helldivers.wiki.gg/wiki/File:Hydrobius_Planet_Icon_Exostorm_C2.png
+  https://helldivers.wiki.gg/wiki/File:Hydrobius_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Inari_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Iro_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Irulta_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Julheim_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:K_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Karlia_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Karlia_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Keid_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Keid_Planet_Icon_Exostorm_C2.png
+  https://helldivers.wiki.gg/wiki/File:Keid_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Kerth_Secundus_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Khandark_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Lesath_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Luxuriant_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Marfark_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Mars_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Martale_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Mastia_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Matar_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Meissa_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Menkent_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Merak_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Merga_IV_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Meridia_Planet_Wartable_Corrupted.png
+  https://helldivers.wiki.gg/wiki/File:Mintoria_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Mog_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Mort_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Mox_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Myrium_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:New_Stockholm_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:New_Stockholm_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Nivel_43_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Nivel_43_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Oasis_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Omicron_Hive_World_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Oshaune_Hive_World_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Oshaune_Hive_World_Planet_Icon_Gloom.png
+  https://helldivers.wiki.gg/wiki/File:Oshaune_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Overgoe_Prime_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Pandion-XXIV_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Parsh_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Partion_Gloom_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Partion_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Peacock_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Penta_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Phact_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Pherkad_Secundus_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Polaris_Prime_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:RD-4_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Reaf_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Regnus_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Rirga_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Rirga_Bay_Planet_Icon_Exostorm_C1.png
+  https://helldivers.wiki.gg/wiki/File:Rirga_Bay_Planet_Icon_Exostorm_C2.png
+  https://helldivers.wiki.gg/wiki/File:Rirga_Bay_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Rogue_5_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Sangis_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Sangis_Planet_Icon_Exostorm_C1.png
+  https://helldivers.wiki.gg/wiki/File:Sangis_Planet_Icon_Exostorm_C2.png
+  https://helldivers.wiki.gg/wiki/File:Sangis_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Seasse_Planet_Icon_Exostorm_C1.png
+  https://helldivers.wiki.gg/wiki/File:Seasse_Planet_Icon_Exostorm_C2.png
+  https://helldivers.wiki.gg/wiki/File:Seasse_Planet_Icon_Exostorm_C3.png
+  https://helldivers.wiki.gg/wiki/File:Senge_23_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Senge_23_Planet_Icon_Void.png
+  https://helldivers.wiki.gg/wiki/File:Setia_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Shete_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Siemnot_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Tarsh_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Terrek_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Trandor_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Turing_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Ursica_XI_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Ustotu_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Valmox_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Varylia_5_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Vega_Bay_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Vernen_Wells_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Vog-Sojoth_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Void_Source_Planet_Icon_Void.png
+  https://helldivers.wiki.gg/wiki/File:Wasat_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Wezen_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:X-45_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Yed_Prior_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Zagon_Prime_Hive_World_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Zea_Rugosia_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Zefia_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Zosma_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Zygos_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Zzaniah_Prime_Planet_Icon.png
+
+Betta7776
+  https://helldivers.wiki.gg/wiki/File:Angel's_Venture_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Fenrir_III_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Malevelon_Creek_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Omicron_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Super_Earth_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Veld_Planet_Icon.png
+
+SomeoneIGuess
+  https://helldivers.wiki.gg/wiki/File:New_Haven_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Pilen_V_Planet_Icon.png
+  https://helldivers.wiki.gg/wiki/File:Widow's_Harbor_Planet_Icon.png
+
+Deleted user p8x4OGDni4oWqMKlSE8m5pfC
+  https://helldivers.wiki.gg/wiki/File:Meridian_Black_Hole.png
+
+AlwaysOlive
+  https://helldivers.wiki.gg/wiki/File:Penta_Black_Hole_Planet_Icon.png
+
+ICELodzik
+  https://helldivers.wiki.gg/wiki/File:Meridia_Planet_Icon.png

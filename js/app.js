@@ -190,7 +190,7 @@
   map.setStoryEnds(new Map(moves.map((mv) => { const n = byIdx.get(mv.i).n;
     const ends = MOMENTS.filter((m) => (m.planets || []).concat(m.fx && m.fx.from ? [].concat(m.fx.from) : [], m.fx && m.fx.to ? [].concat(m.fx.to) : []).includes(n)).map((m) => m._end);
     return [n, ends.length ? Math.max(...ends) : Infinity]; })));
-  HD.loadBiomeImages().then(() => { map.refreshArt(); renderRight(true); });
+  HD.loadPlanetArt().then(() => { map.refreshArt(); renderRight(true); });
   $('#zoomIn').onclick = () => map.zoomBy(0.7);
   $('#zoomOut').onclick = () => map.zoomBy(1.4);
   $('#zoomFit').onclick = () => map.fit();
@@ -374,6 +374,8 @@
     renderRight._k = key;
     if (!p) { rightCol.innerHTML = ''; rightCol.classList.remove('pinned'); return; }
     const o = ownerOf(p), f = HD.FACTIONS[o] || HD.FACTIONS.Humans, pinned = p === selectedPlanet;
+    // biome de l'époque (certaines planètes en ont changé) ; sa description est la même pour toutes les planètes du biome
+    const biome = HD.planetBiome(p, now), desc = biome === p.b ? p.bd : (planets.find((q) => q.b === biome && q.bd) || {}).bd;
     rightCol.classList.toggle('pinned', pinned);
     const pc = camps.filter((c) => c[2] === p.i && c[0] <= now);
     const n = (k) => pc.filter((c) => c[3] === k).length, w = (k) => pc.filter((c) => c[3] === k && c[5] === 'W').length;
@@ -393,18 +395,18 @@
       .concat(MOMENTS.filter((m) => (m.planets || []).some((x) => findP(x) === p))).sort((a, b) => a._t - b._t).reverse(); // le plus récent en haut
     rightCol.innerHTML = `<section class="win planet-win" style="--c:${f.color}">
       <div class="win-head"><span class="win-kicker">PLANETARY FILE #${p.i}</span>${pinned ? '<button class="win-x" data-close="planet" title="Close">×</button>' : '<span class="d-date">PREVIEW</span>'}</div>
-      <img class="biome-art" alt="" src="${HD.biomeImages[HD.biomeKey(p, o === 'Destroyed')] || ''}">
+      <img class="biome-art" alt="" src="${HD.planetArtSrc(p, now)}">
       <h2>${HD.esc(p.n)}</h2>
       <div class="sub">${HD.esc(p.s).toUpperCase()} SECTOR</div>
       <div class="owner-pill" style="color:${f.color}"><i style="background:${f.color}"></i>${f.label}</div>
       ${status}
       <dl class="kv">
-        <dt>Biome</dt><dd>${HD.esc(p.b || 'Unknown')}</dd>
+        <dt>Biome</dt><dd>${HD.esc(biome || 'Unknown')}</dd>
         <dt>Hazards</dt><dd>${p.h && p.h.length ? p.h.map(HD.esc).join(', ') : 'None known'}</dd>
         ${HIST ? `<dt>Battles</dt><dd>${pc.length ? `${n('L')} offensive(s) (${w('L')} won) · ${n('D')} defense(s) (${w('D')} held) · ${n('V')} invasion(s) (${w('V')} repelled)` : 'None as of this date'}</dd>` : ''}
         ${pinned ? `<dt>Supply lines</dt><dd>${(p.w || []).map((i) => byIdx.get(i)).filter(Boolean).map((q) => `<button class="chip" data-planet="${HD.esc(q.n)}">${HD.esc(q.n)}</button>`).join(' ') || '—'}</dd>` : ''}
       </dl>
-      ${p.bd ? `<p class="biome-desc">${HD.esc(p.bd)}</p>` : ''}
+      ${desc ? `<p class="biome-desc">${HD.esc(desc)}</p>` : ''}
       ${hist.length ? `<div class="panel-title">History (${hist.length})</div>${hist.map((e) => `<div class="hist-item${e._t > now ? ' future' : ''}" data-jump="${HD.esc(e.id)}"><span class="d-date">${HD.fmtShort(e._t)}</span><span>${HD.esc(e.title)}</span></div>`).join('')}` : ''}
       ${pinned ? '' : '<div class="hint-sm">CLICK TO PIN THIS FILE</div>'}
     </section>`;

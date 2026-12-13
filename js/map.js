@@ -1,4 +1,4 @@
-/* Carte galactique interactive — SVG vectoriel (cellules de Voronoï), planètes stylisées par biome */
+/* Carte galactique interactive — SVG vectoriel (cellules de Voronoï), planètes illustrées */
 (function () {
   const HD = window.HD;
   const NS = 'http://www.w3.org/2000/svg';
@@ -46,117 +46,24 @@
   const area = (poly) => { let s = 0; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; };
   const polyD = (poly) => poly.length ? 'M' + poly.map((p) => f3(p[0]) + ' ' + f3(p[1])).join('L') + 'Z' : '';
 
-  /* ---------- styles de biomes ---------- */
-  // c: [clair, base, sombre], d: type de détail, dc: couleur du détail, atm: couleur d'atmosphère
-  const BIOMES = {
-    desert:    { c: ['#f3d18f', '#d9a95b', '#8a5a2b'], d: 'dunes', dc: '#b9853f', atm: '#ffd9a0' },
-    canyon:    { c: ['#e0a07a', '#b0674a', '#5e2e1c'], d: 'canyons', dc: '#6e3220', atm: '#ffb08a' },
-    plains:    { c: ['#cfe39a', '#8fae5a', '#3f5a26'], d: 'continents', dc: '#6d8d3f', atm: '#bfe8ff' },
-    forest:    { c: ['#f0b070', '#c7783a', '#5c3215'], d: 'spots', dc: '#9a5a26', atm: '#ffd4a0' },
-    ice:       { c: ['#ffffff', '#cfe6f3', '#6f97b5'], d: 'cracks', dc: '#8fb6d0', atm: '#dff4ff' },
-    tundra:    { c: ['#dfe7e2', '#a7b8b1', '#53645d'], d: 'cap', dc: '#f4f8f6', atm: '#e6f2ff' },
-    swamp:     { c: ['#9aaa63', '#5e6e3a', '#273015'], d: 'spots', dc: '#3d4a24', atm: '#c7d99a' },
-    haunted:   { c: ['#8e7fa6', '#4a3f5c', '#1b1526'], d: 'mist', dc: '#a99cc4', atm: '#b8a8e0' },
-    boneyard:  { c: ['#f0e9cc', '#cfc7a8', '#7d765c'], d: 'craters', dc: '#a69e80', atm: '#f5eed5' },
-    ethereal:  { c: ['#8ff0de', '#3fb7a5', '#135b50'], d: 'swirl', dc: '#b8fff2', atm: '#9ffcec' },
-    volcanic:  { c: ['#7aa860', '#3f6b2f', '#16290f'], d: 'cracks', dc: '#ff6a2a', atm: '#ff9a6a' },
-    ionic:     { c: ['#6fd2c0', '#2d7a6a', '#0f3029'], d: 'bands', dc: '#7ad8ff', atm: '#8ae6ff' },
-    crimson:   { c: ['#e8667a', '#a3243a', '#420c17'], d: 'bands', dc: '#ff8fa0', atm: '#ff9aa8' },
-    acid:      { c: ['#e3ec7a', '#a8b23a', '#4a4f12'], d: 'spots', dc: '#e9ff5a', atm: '#eaff8a' },
-    moor:      { c: ['#b5805e', '#7a4a32', '#2e1a10'], d: 'canyons', dc: '#4a2a1a', atm: '#d9a080' },
-    dead:      { c: ['#a59a8f', '#6b6158', '#2a2520'], d: 'craters', dc: '#4f4740', atm: '#c9beb2' },
-    moon:      { c: ['#d6d6d6', '#9a9a9a', '#3e3e3e'], d: 'craters', dc: '#777777', atm: null },
-    magma:     { c: ['#5a2a1e', '#2a1210', '#0a0404'], d: 'cracks', dc: '#ff7a1a', atm: '#ff5a1a' },
-    hive:      { c: ['#e8bb5a', '#b5862a', '#4d340c'], d: 'hive', dc: '#6e4a10', atm: '#ffcc6a' },
-    voidf:     { c: ['#5a4f8a', '#1b1830', '#07060f'], d: 'mist', dc: '#a873ff', atm: '#a873ff' },
-    cyber:     { c: ['#6a6a74', '#3a3a40', '#141416'], d: 'grid', dc: '#ff4a3d', atm: '#ff6a5a' },
-    earth:     { c: ['#7fc4ff', '#3a7bd5', '#122f63'], d: 'continents', dc: '#4f9a4a', atm: '#9fe0ff' },
-    mars:      { c: ['#f2a273', '#c1440e', '#4f1505'], d: 'craters', dc: '#8a2c08', atm: '#ffb08a' },
-    ash:       { c: ['#6a5650', '#2e2422', '#0b0807'], d: 'cracks', dc: '#ff5a1a', atm: '#ff7a3a' },
-    blackhole: { c: ['#000', '#000', '#000'], d: 'hole', dc: '#ffb05a', atm: null },
-  };
-  const BIOME_OF = {
-    'Desert Dunes': 'desert', 'Desert Cliffs': 'desert', 'Desert Oasis': 'desert', 'Rocky Canyons': 'canyon', 'Plains': 'plains',
-    'Deciduous Forest': 'plains', 'Autumn Forest': 'forest', 'Icy Glaciers': 'ice', 'Tundra': 'tundra', 'Basic Swamp': 'swamp',
-    'Haunted Swamp': 'haunted', 'Boneyard': 'boneyard', 'Ethereal Jungle': 'ethereal', 'Volcanic Jungle': 'volcanic', 'Ionic Jungle': 'ionic',
-    'Ionic Crimson': 'crimson', 'Acidic Badlands': 'acid', 'Scorched Moor': 'moor', 'Deadlands': 'dead', 'Moon': 'moon', 'Magma': 'magma',
-    'Hive World': 'hive', 'Supercolony': 'hive', 'Void Forest': 'voidf', 'Cyberstan Megafactory': 'cyber', 'Super Earth': 'earth', 'Mars Training': 'mars',
-  };
-  // détruite : trou noir par défaut, ou style propre à la planète (ex. Mars rasée → cendres)
-  HD.biomeKey = (p, destroyed) => destroyed ? (p.ruin || 'blackhole') : (BIOME_OF[p.b] || 'dead');
-
-  function detailSvg(key, s) {
-    const dc = s.dc;
-    switch (s.d) {
-      case 'dunes': return `<g fill="none" stroke="${dc}" stroke-width=".09" opacity=".75"><path d="M-1 -.45 Q-.5 -.6 0 -.45 T1 -.45"/><path d="M-1 -.05 Q-.5 -.2 0 -.05 T1 -.05"/><path d="M-1 .35 Q-.5 .2 0 .35 T1 .35"/><path d="M-1 .7 Q-.5 .55 0 .7 T1 .7"/></g>`;
-      case 'canyons': return `<g fill="none" stroke="${dc}" stroke-width=".1" stroke-linecap="round" opacity=".85"><path d="M-.9 -.3 L-.4 -.1 L-.2 .3 L.3 .4 L.8 .2"/><path d="M-.3 -.8 L-.1 -.45 L.35 -.35 L.5 .05"/><path d="M-.6 .55 L-.3 .7"/></g>`;
-      case 'continents': return `<g fill="${dc}" opacity=".9"><path d="M-.7 -.4 Q-.3 -.75 .1 -.5 Q.2 -.2 -.15 -.05 Q-.5 .05 -.7 -.4Z"/><path d="M.15 .1 Q.6 -.05 .75 .3 Q.6 .7 .2 .6 Q0 .4 .15 .1Z"/><path d="M-.65 .35 Q-.4 .3 -.35 .55 Q-.5 .7 -.65 .35Z"/></g>`;
-      case 'spots': return `<g fill="${dc}" opacity=".8"><ellipse cx="-.35" cy="-.3" rx=".28" ry=".18"/><ellipse cx=".35" cy=".15" rx=".22" ry=".3"/><ellipse cx="-.2" cy=".5" rx=".3" ry=".13"/><ellipse cx=".45" cy="-.5" rx=".12" ry=".1"/></g>`;
-      case 'cracks': return `<g fill="none" stroke="${dc}" stroke-width=".07" stroke-linecap="round" opacity=".95"><path d="M-.8 -.2 L-.35 -.05 L-.1 -.4 L.3 -.3 L.7 -.6"/><path d="M-.35 -.05 L-.2 .4 L.25 .5 L.6 .25"/><path d="M-.2 .4 L-.55 .7"/><path d="M.3 -.3 L.45 .05"/></g>`;
-      case 'cap': return `<g fill="${dc}"><ellipse cx="0" cy="-.95" rx=".8" ry=".32"/><ellipse cx="0" cy=".97" rx=".6" ry=".2"/></g><g fill="none" stroke="${s.c[2]}" stroke-width=".05" opacity=".5"><path d="M-.8 .1 Q0 0 .8 .15"/><path d="M-.7 .4 Q0 .3 .7 .45"/></g>`;
-      case 'mist': return `<g fill="${dc}" opacity=".35"><ellipse cx="-.2" cy="-.3" rx=".7" ry=".16"/><ellipse cx=".2" cy=".1" rx=".8" ry=".13"/><ellipse cx="-.1" cy=".5" rx=".6" ry=".12"/></g>`;
-      case 'craters': return `<g fill="${dc}" opacity=".7"><circle cx="-.35" cy="-.3" r=".2"/><circle cx=".3" cy=".25" r=".26"/><circle cx="-.2" cy=".5" r=".12"/><circle cx=".5" cy="-.45" r=".1"/><circle cx="-.6" cy=".15" r=".08"/></g><g fill="none" stroke="${s.c[0]}" stroke-width=".04" opacity=".5"><circle cx="-.35" cy="-.3" r=".2"/><circle cx=".3" cy=".25" r=".26"/></g>`;
-      case 'swirl': return `<g fill="none" stroke="${dc}" stroke-width=".08" opacity=".6"><path d="M-.7 0 Q-.4 -.6 .1 -.4 Q.5 -.2 .2 .15 Q-.1 .4 .4 .55"/><path d="M-.5 .5 Q-.2 .2 .1 .45"/></g>`;
-      case 'bands': return `<g fill="${dc}" opacity=".45"><rect x="-1" y="-.55" width="2" height=".14"/><rect x="-1" y="-.15" width="2" height=".22"/><rect x="-1" y=".35" width="2" height=".1"/><rect x="-1" y=".62" width="2" height=".08"/></g>`;
-      case 'hive': return `<g fill="none" stroke="${dc}" stroke-width=".06" opacity=".85">${[[-.4, -.35], [0, -.35], [.4, -.35], [-.2, 0], [.2, 0], [.6, 0], [-.6, 0], [-.4, .35], [0, .35], [.4, .35]].map(([x, y]) => `<path d="M${x - .17} ${y} L${x - .085} ${y - .15} L${x + .085} ${y - .15} L${x + .17} ${y} L${x + .085} ${y + .15} L${x - .085} ${y + .15}Z"/>`).join('')}</g>`;
-      case 'grid': return `<g stroke="${dc}" stroke-width=".035" opacity=".8">${[-.6, -.3, 0, .3, .6].map((v) => `<line x1="-1" y1="${v}" x2="1" y2="${v}"/><line x1="${v}" y1="-1" x2="${v}" y2="1"/>`).join('')}</g><g fill="${dc}"><circle cx="-.3" cy="-.3" r=".06"/><circle cx=".3" cy="0" r=".06"/><circle cx="0" cy=".3" r=".06"/></g>`;
-      case 'hole': return '';
-      default: return '';
-    }
-  }
-
-  function buildBiomeDefs(defs) {
-    let s = `
-      <clipPath id="pclip" clipPathUnits="userSpaceOnUse"><circle r="1"/></clipPath>
-      <radialGradient id="pshade" cx="-.35" cy="-.4" r="1.45" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
-      <radialGradient id="holeG"><stop offset=".45" stop-color="#000"/><stop offset=".62" stop-color="#ffb05a" stop-opacity=".9"/><stop offset=".75" stop-color="#ff5a1a" stop-opacity=".4"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient>
-      <symbol id="pl-shade" viewBox="-1.3 -1.3 2.6 2.6" overflow="visible"><circle r="1" fill="url(#pshade)"/></symbol>`;
-    Object.entries(BIOMES).forEach(([k, b]) => {
-      if (k === 'blackhole') {
-        s += `<symbol id="bio-${k}" viewBox="-1.3 -1.3 2.6 2.6" overflow="visible"><circle r="1.3" fill="url(#holeG)"/><ellipse rx="1.25" ry=".28" fill="none" stroke="#ffcf8a" stroke-width=".08" opacity=".8" transform="rotate(-20)"/><circle r=".5" fill="#000"/></symbol>`;
-        return;
-      }
-      s += `<radialGradient id="bg-${k}" cx="-.3" cy="-.35" r="1.3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${b.c[0]}"/><stop offset=".55" stop-color="${b.c[1]}"/><stop offset="1" stop-color="${b.c[2]}"/></radialGradient>`;
-      s += `<symbol id="bio-${k}" viewBox="-1.3 -1.3 2.6 2.6" overflow="visible">
-        ${b.atm ? `<circle r="1.12" fill="none" stroke="${b.atm}" stroke-width=".12" opacity=".35"/>` : ''}
-        <circle r="1" fill="url(#bg-${k})"/>
-        <g clip-path="url(#pclip)">${detailSvg(k, b)}</g>
-      </symbol>`;
-    });
-    defs.insertAdjacentHTML('beforeend', s);
-  }
-
-  // Rasterise chaque biome une seule fois (PNG) : des <image> sont bien moins coûteuses que des <use> avec masques
-  function biomeSvgString(k) {
-    const b = BIOMES[k];
-    let defs = `<clipPath id="c"><circle r="1"/></clipPath><radialGradient id="sh" cx="-.35" cy="-.4" r="1.45" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>`;
-    let body;
-    if (k === 'blackhole') {
-      defs += `<radialGradient id="h"><stop offset=".45" stop-color="#000"/><stop offset=".62" stop-color="#ffb05a" stop-opacity=".9"/><stop offset=".75" stop-color="#ff5a1a" stop-opacity=".4"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient>`;
-      body = `<circle r="1.3" fill="url(#h)"/><ellipse rx="1.25" ry=".28" fill="none" stroke="#ffcf8a" stroke-width=".08" opacity=".8" transform="rotate(-20)"/><circle r=".5" fill="#000"/>`;
-    } else {
-      defs += `<radialGradient id="g" cx="-.3" cy="-.35" r="1.3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${b.c[0]}"/><stop offset=".55" stop-color="${b.c[1]}"/><stop offset="1" stop-color="${b.c[2]}"/></radialGradient>`;
-      body = `${b.atm ? `<circle r="1.12" fill="none" stroke="${b.atm}" stroke-width=".12" opacity=".35"/>` : ''}<circle r="1" fill="url(#g)"/><g clip-path="url(#c)">${detailSvg(k, b)}</g><circle r="1" fill="url(#sh)"/>`;
-    }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-1.3 -1.3 2.6 2.6"><defs>${defs}</defs>${body}</svg>`;
-  }
-  HD.biomeImages = {};
-  HD.biomeCanvas = {};
-  HD.loadBiomeImages = function () {
-    return Promise.all(Object.keys(BIOMES).map((k) => new Promise((res) => {
+  /* ---------- apparence des planètes (data/planet-art.js, images du Helldivers Wiki) ---------- */
+  const lastAt = (L, t) => { let v = L[0][1]; for (const [m, x] of L) { if (m * 60000 > t) break; v = x; } return v; };
+  HD.planetArt = (p, t) => { const L = (window.HD_PLANET_ART || {})[p.n]; return L ? lastAt(L, t) : null; };
+  HD.planetArtSrc = (p, t) => { const k = HD.planetArt(p, t); return k ? `img/planets/${k}.webp` : ''; };
+  HD.planetBiome = (p, t) => { const L = (window.HD_PLANET_BIOMES || {})[p.n]; return L ? lastAt(L, t) : p.b; };
+  // chaque image est gardée en deux tailles : réduire une grande image à 18 px à chaque trame la ferait scintiller
+  const ART = {};
+  HD.loadPlanetArt = function () {
+    const keys = new Set(Object.values(window.HD_PLANET_ART || {}).flatMap((L) => L.map((x) => x[1])));
+    return Promise.all([...keys].map((k) => new Promise((res) => {
       const img = new Image();
       img.onload = () => {
-        try {
-          const c = document.createElement('canvas'); c.width = c.height = 128;
-          c.getContext('2d').drawImage(img, 0, 0, 128, 128);
-          HD.biomeCanvas[k] = c; // utilisé directement par le canvas de la carte
-          HD.biomeImages[k] = c.toDataURL('image/png');
-        } catch (e) { HD.biomeImages[k] = img.src; } // file:// peut bloquer toDataURL : on garde le SVG
-        res();
+        const small = document.createElement('canvas'); small.width = small.height = 48;
+        const g = small.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, 48, 48);
+        ART[k] = { big: img, small }; res();
       };
-      img.onerror = () => res();
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(biomeSvgString(k));
+      img.onerror = () => res(); // image absente : la planète reste un simple point de couleur
+      img.src = `img/planets/${k}.webp`;
     })));
   };
 
@@ -213,7 +120,7 @@
       this.mos = []; this.moments = []; this.arrows = [];
       this.gloom = new Map(); this.voids = new Set(); this.dss = null;
       this.floating = new Map(); // k → {x, y, trail} : planètes en mouvement (Meridia)
-      this.simT = 0; this._capRects = [];
+      this.simT = 0; this.art = []; this._capRects = [];
       this.computeGeometry();
       this.bindPanZoom();
       this.setOwners(this.own.slice(), true);
@@ -353,7 +260,7 @@
       this.arrows = list.map((a) => ({ p: this.find(a.from), q: this.find(a.to), color: a.color })).filter((a) => a.p && a.q);
       this.refreshHot(); this.invalidate();
     }
-    setSimTime(t) { this.simT = t; }
+    setSimTime(t) { this.simT = t; this.planets.forEach((p, k) => { this.art[k] = HD.planetArt(p, t); }); }
     /* planète errante dont l'histoire est terminée (tous ses moments clés passés) : plus de nom affiché d'office */
     setStoryEnds(m) { this.storyEnd = m; }
     quiet(k) { const e = this.storyEnd && this.storyEnd.get(this.planets[k].n); return e != null && this.simT > e; }
@@ -560,8 +467,8 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const M = 80, inView = (sx, sy2) => sx > -M && sx < W + M && sy2 > -M && sy2 < H + M;
       const SX = (kk) => [X(this.pts[kk][0]), Y(this.pts[kk][1])];
-      const detail = this._detail, imgs = HD.biomeCanvas || {};
-      const rDot = 5.5 * grow, rImg = 9.1 * grow, rRing = 8.4 * grow;
+      const detail = this._detail;
+      const rDot = 5.5 * grow, rImg = 7.4 * grow, rRing = 8.4 * grow;
       // noms de secteurs SOUS les planètes (sauf le secteur en surbrillance, dessiné plus haut)
       const sectorText = (l, color) => {
         ctx.font = `700 13px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -630,18 +537,15 @@
       const drawPlanet = (i, sx, sy2) => {
         const p = this.planets[i];
         const o = this.own[i], col = (HD.FACTIONS[o] || HD.FACTIONS.Humans).color, dead = o === 'Destroyed';
-        const bkey = HD.biomeKey(p, dead);
-        // singularité : disque d'accrétion en rotation
-        if (dead && bkey === 'blackhole' && SINGULARITIES.has(p.n) && SP.disk) {
-          const R = Math.max(rImg * 2.6, 0.035 * k);
-          ctx.save(); ctx.translate(sx, sy2); ctx.scale(1, 0.42); ctx.rotate(T / 1600);
-          ctx.drawImage(SP.disk, -R, -R, 2 * R, 2 * R); ctx.restore();
-          ctx.strokeStyle = 'rgba(255,200,130,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy2, R * 0.36, 0, 7); ctx.stroke();
-          ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(sx, sy2, R * 0.33, 0, 7); ctx.fill();
-        }
-        const img = detail && imgs[bkey];
-        if (img) {
-          ctx.drawImage(img, sx - rImg * 1.0, sy2 - rImg * 1.0, rImg * 2, rImg * 2);
+        const key = this.art[i], hole = dead && SINGULARITIES.has(p.n);
+        const art = detail || hole ? ART[key] : null;
+        if (hole && art) {
+          // trou noir : tourbillon en rotation, plus large que la planète qu'il a dévorée
+          const R = Math.max(rImg * 2.6, 0.035 * k) * (key === 'black-hole-meridia' ? 1.3 : 0.8);
+          ctx.save(); ctx.translate(sx, sy2); ctx.rotate(T / 2600); ctx.drawImage(art.big, -R, -R, 2 * R, 2 * R); ctx.restore();
+        } else if (art) {
+          const r = dead ? rRing : rImg; // détruite : pas d'anneau de faction
+          ctx.drawImage(r * dpr > 26 ? art.big : art.small, sx - r, sy2 - r, r * 2, r * 2);
           if (!dead) { ctx.lineWidth = 2; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(sx, sy2, rRing, 0, 7); ctx.stroke(); }
         } else {
           ctx.beginPath(); ctx.arc(sx, sy2, rDot, 0, 7);

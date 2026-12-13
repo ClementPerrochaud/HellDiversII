@@ -48,10 +48,13 @@
     // début d'un Major Order : grésillement radio puis signal de trois notes du terminal de commandement
     moStart(x, y) {
       if (!S.ready()) return;
-      const t = ctx.currentTime + 0.03, out = place(x, y, 1.3);
+      const t = ctx.currentTime + 0.03, out = place(x, y, 0.8);
       squelch(out, t, 0.09, 0.16);
-      // fa - mi - la
-      [698, 659, 440].forEach((f, i) => beep(out, 'square', f, t + 0.1 + i * 0.11, i === 2 ? 0.16 : 0.07, 0.05, i === 2 ? 1800 : 1400));
+      const list = [77, 76, 69]; // fa - mi - la
+      list.forEach((n, i) => {
+        const last = i === list.length - 1;
+        beep(out, 'square', 440 * Math.pow(2, (n - 69) / 12), t + 0.1 + i * 0.11, last ? 0.16 : 0.07, 0.05, last ? 1800 : 1400);
+      });
       thump(out, t + 0.1, 70, 0.35);
     },
     // fin d'un Major Order : très discret, au niveau des tics — deux petits tons (montants = réussite, descendants = échec)
@@ -66,7 +69,7 @@
     MOTIF: [[77, 0, 0.11], [76, 0.17, 0.11], [74, 0.34, 0.11], [69, 0.51, 0.2]],
     moment(x, y, motif) {
       if (!S.ready()) return;
-      const t = ctx.currentTime + 0.03, out = place(x, y, 1.3);
+      const t = ctx.currentTime + 0.03, out = place(x, y, 1.95);
       thump(out, t, 75, 0.3);
       const list = motif || S.MOTIF;
       list.forEach(([n, d, len], i) => beep(out, 'sawtooth', 440 * Math.pow(2, (n - 69) / 12), t + d, len, 0.06, 2200, i === list.length - 1 ? 0.2 : 0.03));

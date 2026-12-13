@@ -103,6 +103,7 @@ body::after {
 .map-hud.tl { top: 12px; left: 14px; }
 .map-hud.bl { bottom: 10px; left: 14px; display: flex; flex-direction: column; gap: 6px; z-index: 4; }
 .map-hud .hint { font-size: 10px; }
+.map-hud .hint a { pointer-events: auto; color: inherit; }
 .legend { pointer-events: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; max-width: min(980px, calc(100vw - 120px)); width: fit-content; background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 10px; }
 .legend .row { display: flex; align-items: center; gap: 8px; color: var(--text-dim); font-family: var(--font-head); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
 .legend .sw { width: 10px; height: 10px; border-radius: 50%; }
@@ -288,7 +289,7 @@ body::after {
 .planet-win h2 { margin: 0; font-family: var(--font-head); font-size: 28px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; line-height: 1; }
 .planet-win .sub { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 2px; color: var(--text-dim); margin: 4px 0 6px; }
 .planet-win .owner-pill { margin-bottom: 8px; }
-.planet-win .biome-art { width: 78px; height: 78px; margin: 0 0 4px 10px; }
+.planet-win .biome-art { width: 96px; height: 96px; margin: 0 0 4px 10px; }
 .pstat { clear: both; display: flex; align-items: center; gap: 6px; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: .8px; text-transform: uppercase; color: var(--c); border-left: 2px solid var(--c); padding: 2px 8px; margin: 0 0 5px; background: color-mix(in srgb, var(--c) 8%, transparent); }
 .planet-win .kv { clear: both; margin-top: 8px; grid-template-columns: 82px 1fr; }
 .hint-sm { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--text-faint); margin-top: 8px; text-align: center; }
