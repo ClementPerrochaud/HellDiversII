@@ -1,50 +1,55 @@
-/* Carte galactique interactive — SVG vectoriel (cellules de Voronoï), planètes illustrées */
+/* Carte galactique interactive — secteurs officiels en anneaux (data/sectors.js), partagés entre leurs planètes, planètes illustrées */
 (function () {
   const HD = window.HD;
-  const NS = 'http://www.w3.org/2000/svg';
-  const REACH = 0.2;   // portée d'influence d'une planète (unités carte)
   const GAL_R = 1.0;
   const DETAIL_AT = 0.55;
 
-  function el(tag, attrs, parent) {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
   const sy = (y) => -y; // nord en haut
-  const f3 = (v) => Math.round(v * 10000) / 10000;
 
-  /* ---------- géométrie ---------- */
-  function circlePoly(cx, cy, r, n) {
-    const out = [];
-    for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI * 2; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
-    return out;
-  }
-  // Sutherland–Hodgman : découpe du polygone subj par le polygone convexe clip (sens trigo)
-  function clipPoly(subj, clip) {
-    let out = subj;
-    for (let i = 0; i < clip.length && out.length; i++) {
-      const A = clip[i], B = clip[(i + 1) % clip.length];
-      const inside = (p) => (B[0] - A[0]) * (p[1] - A[1]) - (B[1] - A[1]) * (p[0] - A[0]) >= 0;
-      const inter = (p, q) => {
-        const a1 = B[1] - A[1], b1 = A[0] - B[0], c1 = a1 * A[0] + b1 * A[1];
-        const a2 = q[1] - p[1], b2 = p[0] - q[0], c2 = a2 * p[0] + b2 * p[1];
-        const d = a1 * b2 - a2 * b1;
-        return [(b2 * c1 - b1 * c2) / d, (a1 * c2 - a2 * c1) / d];
-      };
-      const inp = out; out = [];
-      for (let j = 0; j < inp.length; j++) {
-        const P = inp[j], Q = inp[(j + 1) % inp.length];
-        const pin = inside(P), qin = inside(Q);
-        if (pin) { out.push(P); if (!qin) out.push(inter(P, Q)); }
-        else if (qin) out.push(inter(P, Q));
-      }
+  /* ---------- géométrie des secteurs (data/sectors.js) ----------
+     Repère écran (y vers le bas) ; les angles partent du nord, dans le sens horaire. */
+  const SECTORS = (function () {
+    const G = window.HD_SECTORS, R0 = G.centerRadius, TAU = Math.PI * 2, SLOTS = 24, STEPS = 8;
+    const rows = G.rings.map((row) => row.flatMap(([s, n]) => Array(n).fill(s))), N = rows.length;
+    const rad = (k) => R0 + ((GAL_R - R0) * k) / N, ang = (j) => (j / SLOTS) * TAU;
+    const pt = (r, a) => [Math.sin(a) * r, -Math.cos(a) * r];
+    const at = (x, y) => {
+      const r = Math.hypot(x, y); if (r > GAL_R) return null; if (r < R0) return G.center;
+      const a = (Math.atan2(x, -y) + TAU) % TAU;
+      return rows[Math.min(N - 1, Math.floor(((r - R0) / (GAL_R - R0)) * N))][Math.floor((a / TAU) * SLOTS) % SLOTS];
+    };
+    // chaque secteur = une liste de morceaux d'anneau (polygones)
+    const pieces = {}, walls = []; // murs : [secteur d'un côté, de l'autre, tracé]
+    const wall = (a, b, draw) => { if (a !== b) walls.push([a, b, draw]); };
+    pieces[G.center] = [Array.from({ length: SLOTS * STEPS }, (_, q) => pt(R0, (q / (SLOTS * STEPS)) * TAU))];
+    rows.forEach((row, k) => row.forEach((s, j) => {
+      const r0 = rad(k), r1 = rad(k + 1), poly = [];
+      for (let q = 0; q <= STEPS; q++) poly.push(pt(r1, ang(j + q / STEPS)));
+      for (let q = STEPS; q >= 0; q--) poly.push(pt(r0, ang(j + q / STEPS)));
+      (pieces[s] = pieces[s] || []).push(poly);
+      wall(s, k ? rows[k - 1][j] : G.center, (p) => { p.moveTo(...pt(r0, ang(j))); p.arc(0, 0, r0, ang(j) - TAU / 4, ang(j + 1) - TAU / 4); });
+      wall(s, row[(j + 1) % SLOTS], (p) => { p.moveTo(...pt(r0, ang(j + 1))); p.lineTo(...pt(r1, ang(j + 1))); });
+      if (k === N - 1) wall(s, null, (p) => { p.moveTo(...pt(r1, ang(j))); p.arc(0, 0, r1, ang(j) - TAU / 4, ang(j + 1) - TAU / 4); });
+    }));
+    const border = new Path2D(); walls.forEach(([, , draw]) => draw(border));
+    const shapes = {}, outlines = {};
+    return {
+      pieces, border, at,
+      shape: (s) => shapes[s] || (shapes[s] = polysPath(pieces[s] || [])),
+      outline: (s) => { if (!outlines[s]) { const p = (outlines[s] = new Path2D()); walls.forEach(([a, b, draw]) => { if (a === s || b === s) draw(p); }); } return outlines[s]; },
+    };
+  })();
+  // garde la partie du polygone plus proche de A que de B (Sutherland–Hodgman avec la médiatrice)
+  function clipCloser(poly, A, B) {
+    const nx = B[0] - A[0], ny = B[1] - A[1], c = (nx * (A[0] + B[0]) + ny * (A[1] + B[1])) / 2;
+    const f = (p) => p[0] * nx + p[1] * ny - c, out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length], a = f(p), b = f(q);
+      if (a <= 0) out.push(p);
+      if ((a <= 0) !== (b <= 0)) { const t = a / (a - b); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
     }
     return out;
   }
-  const area = (poly) => { let s = 0; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; };
-  const polyD = (poly) => poly.length ? 'M' + poly.map((p) => f3(p[0]) + ' ' + f3(p[1])).join('L') + 'Z' : '';
 
   /* ---------- apparence des planètes (data/planet-art.js, images du Helldivers Wiki) ---------- */
   const lastAt = (L, t) => { let v = L[0][1]; for (const [m, x] of L) { if (m * 60000 > t) break; v = x; } return v; };
@@ -132,49 +137,46 @@
     ownerOf(p) { return this.own[p._k]; }
     invalidate() { this.dirty = true; this.kick(); }
 
-    /* --- Voronoï : cellules + voisinages + bordures de secteurs --- */
+    /* --- territoires : chaque secteur est partagé entre ses planètes, chaque point revenant à la plus proche --- */
     computeGeometry() {
       const P = this.planets, pts = P.map((p, k) => { const f = this.floating.get(k); return f ? [f.x, sy(f.y)] : [p.x, sy(p.y)]; });
-      const vis = P.map((p, k) => k).filter((k) => !this.hidden.has(P[k].i) && !P[k].special && !this.floating.has(k));
-      this.specials = P.map((p, k) => k).filter((k) => P[k].special || this.floating.has(k));
+      this.pts = pts;
       this._moDirty = true; this._gloomDirty = true;
-      const del = d3.Delaunay.from(vis.map((k) => pts[k]));
-      const vor = del.voronoi([-1.2, -1.2, 1.2, 1.2]);
-      const galaxy = circlePoly(0, 0, GAL_R, 128);
-      const vIndex = new Map(vis.map((k, vi) => [k, vi]));
-      this.del = del; this.vis = vis; this.pts = pts;
-      this.cells = P.map((p, k) => {
-        if (!vIndex.has(k)) return [];
-        let poly = vor.cellPolygon(vIndex.get(k)); if (!poly) return [];
-        poly = poly.slice(0, -1);
-        if (area(poly) < 0) poly.reverse();
-        poly = clipPoly(poly, circlePoly(pts[k][0], pts[k][1], REACH, 40));
-        return clipPoly(poly, galaxy);
-      });
-      const inCell = (x, y) => {
-        if (x * x + y * y > GAL_R * GAL_R) return -1;
-        const j = vis[del.find(x, y)];
-        const dx = pts[j][0] - x, dy = pts[j][1] - y;
-        return dx * dx + dy * dy <= REACH * REACH ? j : -1;
-      };
-      this.edges = [];
-      this.cells.forEach((poly, k) => {
-        for (let e = 0; e < poly.length; e++) {
-          const a = poly[e], b = poly[(e + 1) % poly.length];
-          const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-          if (len < 1e-6) continue;
-          const nx = (b[1] - a[1]) / len, ny = -(b[0] - a[0]) / len;
-          const j = inCell(mx + nx * 0.003, my + ny * 0.003);
-          if (j === k) continue;
-          this.edges.push([k, j, a[0], a[1], b[0], b[1]]);
-        }
-      });
-      const sb = new Path2D();
-      this.edges.forEach(([k, j, x1, y1, x2, y2]) => { if (j === -1 || (k < j && P[k].s !== P[j].s)) { sb.moveTo(x1, y1); sb.lineTo(x2, y2); } });
-      this.sectorBorder = sb;
-      this.sectors = {};
+      this.sectors = {}; // secteur → planètes présentes
       P.forEach((p, k) => { if (!p.s || this.hidden.has(p.i) || p.special || this.floating.has(k)) return; (this.sectors[p.s] = this.sectors[p.s] || []).push(k); });
-      this.sectorPath = {};   // construit à la demande (survol)
+      this.cells = P.map(() => []); // planète → liste de polygones
+      Object.entries(this.sectors).forEach(([s, ks]) => ks.forEach((k) => (SECTORS.pieces[s] || []).forEach((piece) => {
+        let poly = piece;
+        for (const j of ks) { if (j !== k && poly.length) poly = clipCloser(poly, pts[k], pts[j]); }
+        if (poly.length > 2) this.cells[k].push(poly);
+      })));
+      // arêtes des territoires : [planète, planète d'en face (-1 : aucune), x1, y1, x2, y2]
+      const EPS = 0.0015, edges = (this.edges = []);
+      this.cells.forEach((polys, k) => polys.forEach((poly) => {
+        for (let e = 0; e < poly.length; e++) {
+          const a = poly[e], b = poly[(e + 1) % poly.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          if (len < 1e-5) continue;
+          const nx = ((b[1] - a[1]) / len) * EPS, ny = (-(b[0] - a[0]) / len) * EPS;
+          const on = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          const face = (t) => { // -2 : pas une vraie frontière de k
+            const [x, y] = on(t);
+            if (this.locate(x - nx, y - ny) !== k) return -2;
+            const j = this.locate(x + nx, y + ny); return j === k ? -2 : j;
+          };
+          // en face, la planète peut changer en cours de route : on coupe l'arête exactement là
+          const n = Math.max(1, Math.ceil(len / 0.03)), tiny = Math.min(0.2, 1e-4 / len);
+          for (let q = 0; q < n; q++) {
+            let t0 = q / n; const t1 = (q + 1) / n, f1 = face(t1 - tiny / n); let f0 = face(t0 + tiny / n);
+            if (f0 !== f1) {
+              let lo = t0, hi = t1;
+              for (let it = 0; it < 14; it++) { const m = (lo + hi) / 2; if (face(m) === f0) lo = m; else hi = m; }
+              if (f0 !== -2) edges.push([k, f0, ...on(t0), ...on(hi)]);
+              t0 = hi; f0 = f1;
+            }
+            if (f0 !== -2) edges.push([k, f0, ...on(t0), ...on(t1)]);
+          }
+        }
+      }));
       this.sectorLabels = Object.entries(this.sectors).map(([name, ks]) => {
         let cx = 0, cy = 0; ks.forEach((k) => { cx += pts[k][0]; cy += pts[k][1]; });
         return { name, x: cx / ks.length, y: cy / ks.length, text: name.toUpperCase() };
@@ -193,9 +195,20 @@
       }
       P.forEach((p) => (p._label = p.n.toUpperCase()));
     }
-    sectorShape(name) {
-      if (!this.sectorPath[name]) this.sectorPath[name] = polysPath((this.sectors[name] || []).map((k) => this.cells[k]));
-      return this.sectorPath[name];
+    // planète dont le territoire contient ce point (-1 : aucune)
+    locate(x, y) {
+      let best = -1, bd = Infinity;
+      for (const k of this.sectors[SECTORS.at(x, y)] || []) { const dx = this.pts[k][0] - x, dy = this.pts[k][1] - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = k; } }
+      return best;
+    }
+    // ajoute au tracé les arêtes retenues, en enchaînant celles qui se suivent (pointillés continus)
+    strokeEdges(path, keep) {
+      let lx = NaN, ly = NaN;
+      this.edges.forEach(([k, j, x1, y1, x2, y2]) => {
+        if (!keep(k, j)) return;
+        if (Math.abs(x1 - lx) + Math.abs(y1 - ly) > 1e-7) path.moveTo(x1, y1);
+        path.lineTo(x2, y2); lx = x2; ly = y2;
+      });
     }
 
     hoverSector(name, e) {
@@ -210,13 +223,10 @@
       this.own = own.slice();
       if (!changed) return false;
       const lists = { Humans: [], Terminids: [], Automaton: [], Illuminate: [], Destroyed: [] };
-      this.cells.forEach((poly, k) => { if (poly.length && lists[this.own[k]]) lists[this.own[k]].push(poly); });
+      this.cells.forEach((polys, k) => { if (lists[this.own[k]]) lists[this.own[k]].push(...polys); });
       this.terr = Object.entries(lists).map(([o, l]) => [OWNER_FILL[o], polysPath(l)]);
       const fl = { Terminids: new Path2D(), Automaton: new Path2D(), Illuminate: new Path2D() };
-      this.edges.forEach(([k, j, x1, y1, x2, y2]) => {
-        const o = this.own[k]; if (!fl[o] || (j !== -1 && this.own[j] === o)) return;
-        fl[o].moveTo(x1, y1); fl[o].lineTo(x2, y2);
-      });
+      Object.keys(fl).forEach((o) => this.strokeEdges(fl[o], (k, j) => this.own[k] === o && (j === -1 || this.own[j] !== o)));
       this.frontLines = Object.entries(fl).map(([o, p]) => [HD.FACTIONS[o].color, p]);
       this._frontKey = null;
       this.invalidate();
@@ -312,11 +322,9 @@
       const add = (p, c) => { p.moveTo(c[0][0], c[0][1]); for (let i = 1; i < c.length; i++) p.lineTo(c[i][0], c[i][1]); p.closePath(); };
       this.gloom.forEach((lvl, k) => {
         const c = this.cells[k]; if (!c || !c.length || this.hidden.has(this.planets[k].i)) return;
-        add(this.gloomPaths[lvl], c); add(this.gloomAll, c);
+        c.forEach((poly) => { add(this.gloomPaths[lvl], poly); add(this.gloomAll, poly); });
       });
-      this.edges.forEach(([k, j, x1, y1, x2, y2]) => {
-        if (this.gloom.get(k) && (j === -1 || !this.gloom.get(j))) { this.gloomEdge.moveTo(x1, y1); this.gloomEdge.lineTo(x2, y2); }
-      });
+      this.strokeEdges(this.gloomEdge, (k, j) => this.gloom.get(k) && (j === -1 || !this.gloom.get(j)));
     }
     animating() { return this.mos.length || this.moments.length || this.arrows.length || this.gloom.size || this.voids.size || this.dss != null || this.floating.size; }
     // position écran d'une planète (pour les effets)
@@ -401,21 +409,23 @@
       this.terr.forEach(([fill, path]) => { ctx.fillStyle = fill; ctx.fill(path); });
       // Major Orders : cellules ciblées, pulsation douce
       if (this.mos.length) {
-        if (this._moDirty) { this.mos.forEach((m) => (m.path = polysPath(m.ks.map((kk) => this.cells[kk]).filter((c) => c && c.length)))); this._moDirty = false; }
+        if (this._moDirty) { this.mos.forEach((m) => {
+          const ks = new Set(m.ks);
+          m.path = polysPath(m.ks.flatMap((kk) => this.cells[kk]));
+          m.line = new Path2D(); this.strokeEdges(m.line, (kk) => ks.has(kk));
+        }); this._moDirty = false; }
         const pul = 0.5 + 0.5 * Math.sin(T / 450);
         ctx.lineJoin = 'round';
         this.mos.forEach((m) => {
           ctx.globalAlpha = 0.12 + 0.12 * pul; ctx.fillStyle = m.color; ctx.fill(m.path);
-          ctx.globalAlpha = 0.9; ctx.lineWidth = 1.8 * u; ctx.strokeStyle = m.color; ctx.stroke(m.path);
+          ctx.globalAlpha = 0.9; ctx.lineWidth = 1.8 * u; ctx.strokeStyle = m.color; ctx.stroke(m.line);
         });
         ctx.globalAlpha = 1;
       }
       // bordures de secteurs
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      ctx.lineWidth = u; ctx.strokeStyle = 'rgba(150,195,225,0.26)'; ctx.stroke(this.sectorBorder);
-      // anneaux + bord de galaxie
-      ctx.strokeStyle = 'rgba(79,185,227,0.07)';
-      [0.25, 0.5, 0.75].forEach((r) => { ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); });
+      ctx.lineWidth = u; ctx.strokeStyle = 'rgba(150,195,225,0.4)'; ctx.stroke(SECTORS.border);
+      // bord de galaxie
       ctx.lineWidth = 1.5 * u; ctx.strokeStyle = 'rgba(79,185,227,0.28)'; ctx.beginPath(); ctx.arc(0, 0, GAL_R, 0, 7); ctx.stroke();
       // lignes de front entre propriétaires
       ctx.lineWidth = 1.6 * u; ctx.globalAlpha = 0.85;
@@ -456,9 +466,9 @@
       }
       // secteur survolé
       if (this._hoverSector && this.sectors[this._hoverSector]) {
-        const sp = this.sectorShape(this._hoverSector);
+        const sp = SECTORS.shape(this._hoverSector), line = SECTORS.outline(this._hoverSector);
         ctx.fillStyle = 'rgba(255,232,31,0.08)'; ctx.fill(sp);
-        ctx.lineWidth = 1.6 * u; ctx.strokeStyle = 'rgba(255,232,31,0.8)'; ctx.stroke(sp);
+        ctx.lineWidth = 1.6 * u; ctx.strokeStyle = 'rgba(255,232,31,0.8)'; ctx.stroke(line);
       }
       // lueur de Super Earth
       ctx.fillStyle = this._seGlow; ctx.beginPath(); ctx.arc(0, 0, 0.07, 0, 7); ctx.fill();
@@ -730,17 +740,14 @@
         this.cv.classList.add('over-planet');
         return;
       }
-      if (this.del && w.x * w.x + w.y * w.y <= GAL_R * GAL_R) {
-        const vi = this.del.find(w.x, w.y, this._lastFind || 0);
-        this._lastFind = vi;
-        const kk = this.vis[vi], p = this.planets[kk];
-        const d = Math.hypot(this.pts[kk][0] - w.x, this.pts[kk][1] - w.y);
-        if (d <= REACH) { sector = p.s || null; cell = p; }
+      if (w.x * w.x + w.y * w.y <= GAL_R * GAL_R) {
+        const kk = this.locate(w.x, w.y);
+        sector = SECTORS.at(w.x, w.y);
+        if (kk !== -1) cell = this.planets[kk];
         const hitR = (this._detail ? 9.5 : 6) * (this._grow || 1) + 6;
-        if (d * w.scale <= hitR) planet = p;
-        // planètes spéciales (hors Voronoï) : test direct, prioritaires si plus proches
-        let best = planet ? d : Infinity;
-        (this.specials || []).forEach((k2) => { const d2 = Math.hypot(this.pts[k2][0] - w.x, this.pts[k2][1] - w.y); if (d2 * w.scale <= hitR && d2 < best) { best = d2; planet = this.planets[k2]; } });
+        // planète sous le curseur : la plus proche, même si elle déborde sur le secteur voisin
+        let best = hitR / w.scale;
+        this.planets.forEach((p, k2) => { if (this.hidden.has(p.i)) return; const d = Math.hypot(this.pts[k2][0] - w.x, this.pts[k2][1] - w.y); if (d <= best) { best = d; planet = p; } });
       }
       this.hoverSector(sector, e);
       this.cv.classList.toggle('over-planet', !!planet);
